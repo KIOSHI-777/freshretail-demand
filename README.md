@@ -1,0 +1,63 @@
+# Prévoir la vraie demande de produits frais quand les ruptures la cachent
+
+Projet du module *Advanced Analytics and Machine Learning* (Pr. A. Berrado),
+École Mohammadia d'Ingénieurs, Génie Industriel option IOL, 2026-2027.
+
+**Auteurs :** JAANINE Mohamed Amine, CHENTOUF Amine, MTIRIF Ilias, BOUKHABZA Abderrahim
+
+## Le problème
+
+Quand un produit frais est en rupture, les clients qui le voulaient repartent sans lui :
+les ventes enregistrées sous-estiment la demande (*censored demand*). Un modèle appris sur
+ces ventes prévoit trop bas, ce qui conduit à commander trop peu et entretient les ruptures.
+
+**Question :** peut-on prévoir la demande journalière de chaque couple magasin × produit en
+corrigeant les ruptures de stock, et quel gain cela apporte-t-il sur la quantité à commander ?
+
+## Données
+
+FreshRetailNet-50K (Dingdong, 2025) : 50 000 couples magasin × produit frais suivis heure par
+heure pendant 90 jours, 898 magasins, 18 villes, 865 produits. Détails dans
+[`data/README.md`](data/README.md).
+
+## Démarche
+
+1. Contrôle des données et analyse exploratoire
+2. Reconstitution de la demande cachée par les ruptures, et validation de cette reconstitution
+3. Variables explicatives connues la veille (pas de fuite d'information)
+4. Modèles, du plus simple au plus flexible : références naïves, régression linéaire, ridge,
+   lasso, KNN, random forest, XGBoost, LSTM
+5. Validation dans le temps et comparaison sur la semaine de test officielle
+6. Décision de commande (*newsvendor*) et simulation des ruptures et du gaspillage
+
+## Installation
+
+Python 3.10 ou plus récent.
+
+```bash
+git clone https://github.com/KIOSHI-777/freshretail-demand.git
+cd freshretail-demand
+python -m venv .venv
+source .venv/bin/activate        # Windows : .venv\Scripts\activate
+pip install -r requirements.txt
+python src/00_telecharger_donnees.py
+```
+
+## Organisation du dépôt
+
+```
+freshretail-demand/
+├── data/            données téléchargées (non versionnées) et dictionnaire des variables
+├── src/             scripts numérotés, à exécuter dans l'ordre
+│   ├── config.py
+│   └── 00_telecharger_donnees.py
+├── results/         tableaux de résultats
+├── figures/         figures (PDF et PNG)
+└── models/          modèles entraînés
+```
+
+Les scripts des étapes suivantes sont ajoutés au fur et à mesure de l'avancement.
+
+## Licence
+
+Code sous licence MIT. Les données restent sous licence CC BY 4.0 (Dingdong Inc.).

@@ -1,0 +1,20 @@
+# Données (téléchargées par src/00_telecharger_donnees.py, non versionnées)
+data/raw/
+data/processed/
+*.parquet
+
+# Modèles entraînés volumineux
+models/*.pkl
+models/*.pt
+models/*.joblib
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Système
+.DS_Store
+Thumbs.db
