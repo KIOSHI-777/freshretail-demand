@@ -41,6 +41,8 @@ python -m venv .venv
 source .venv/bin/activate        # Windows : .venv\Scripts\activate
 pip install -r requirements.txt
 python src/00_telecharger_donnees.py
+python src/01_controle_donnees.py
+python src/02_exploration.py
 ```
 
 ## Organisation du dépôt
@@ -49,9 +51,12 @@ python src/00_telecharger_donnees.py
 freshretail-demand/
 ├── data/            données téléchargées (non versionnées) et dictionnaire des variables
 ├── src/             scripts numérotés, à exécuter dans l'ordre
-│   ├── config.py
-│   └── 00_telecharger_donnees.py
-├── results/         tableaux de résultats
+│   ├── config.py                  chemins et paramètres communs
+│   ├── utils.py                   chargement des données, style des figures
+│   ├── 00_telecharger_donnees.py  téléchargement depuis Hugging Face
+│   ├── 01_controle_donnees.py     contrôle d'intégrité des données
+│   └── 02_exploration.py          analyse exploratoire (figures E01 à E10)
+├── results/         résultats chiffrés (JSON)
 ├── figures/         figures (PDF et PNG)
 └── models/          modèles entraînés
 ```

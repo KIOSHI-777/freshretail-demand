@@ -12,7 +12,7 @@ DATASET_HF = "Dingdong-Inc/FreshRetailNet-50K"
 FICHIERS = {"train": "data/train.parquet", "eval": "data/eval.parquet"}
 
 SEED = 42
-HEURE_DEBUT, HEURE_FIN = 6, 22  # plage d'ouverture utilisée pour définir une rupture
+HEURE_DEBUT, HEURE_FIN = 6, 22  # heures 6 à 21 incluses : plage de stock_hour6_22_cnt
 
 for dossier in (DATA_RAW, DATA_PROCESSED, RESULTATS, FIGURES, MODELES):
     dossier.mkdir(parents=True, exist_ok=True)
