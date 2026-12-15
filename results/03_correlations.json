@@ -1,0 +1,302 @@
+{
+  "spearman": {
+    "ventes du jour": {
+      "ventes du jour": 1.0,
+      "ventes de la veille": 0.59,
+      "ventes à j-7": 0.561,
+      "heures en rupture": -0.092,
+      "rupture de la veille": -0.079,
+      "profondeur de remise": 0.18,
+      "promotion": 0.104,
+      "week-end / férié": 0.117,
+      "pluie": 0.037,
+      "température": 0.066,
+      "humidité": 0.03,
+      "vent": -0.012
+    },
+    "ventes de la veille": {
+      "ventes du jour": 0.59,
+      "ventes de la veille": 1.0,
+      "ventes à j-7": 0.542,
+      "heures en rupture": -0.02,
+      "rupture de la veille": -0.092,
+      "profondeur de remise": 0.13,
+      "promotion": 0.075,
+      "week-end / férié": 0.023,
+      "pluie": 0.034,
+      "température": 0.061,
+      "humidité": 0.028,
+      "vent": -0.019
+    },
+    "ventes à j-7": {
+      "ventes du jour": 0.561,
+      "ventes de la veille": 0.542,
+      "ventes à j-7": 1.0,
+      "heures en rupture": -0.049,
+      "rupture de la veille": -0.044,
+      "profondeur de remise": 0.082,
+      "promotion": 0.031,
+      "week-end / férié": 0.089,
+      "pluie": 0.028,
+      "température": 0.057,
+      "humidité": 0.02,
+      "vent": -0.016
+    },
+    "heures en rupture": {
+      "ventes du jour": -0.092,
+      "ventes de la veille": -0.02,
+      "ventes à j-7": -0.049,
+      "heures en rupture": 1.0,
+      "rupture de la veille": 0.344,
+      "profondeur de remise": 0.016,
+      "promotion": 0.031,
+      "week-end / férié": 0.014,
+      "pluie": 0.017,
+      "température": -0.061,
+      "humidité": 0.046,
+      "vent": -0.007
+    },
+    "rupture de la veille": {
+      "ventes du jour": -0.079,
+      "ventes de la veille": -0.092,
+      "ventes à j-7": -0.044,
+      "heures en rupture": 0.344,
+      "rupture de la veille": 1.0,
+      "profondeur de remise": 0.004,
+      "promotion": 0.016,
+      "week-end / férié": -0.048,
+      "pluie": 0.015,
+      "température": -0.064,
+      "humidité": 0.039,
+      "vent": -0.006
+    },
+    "profondeur de remise": {
+      "ventes du jour": 0.18,
+      "ventes de la veille": 0.13,
+      "ventes à j-7": 0.082,
+      "heures en rupture": 0.016,
+      "rupture de la veille": 0.004,
+      "profondeur de remise": 1.0,
+      "promotion": 0.834,
+      "week-end / férié": 0.019,
+      "pluie": 0.023,
+      "température": 0.066,
+      "humidité": 0.003,
+      "vent": -0.004
+    },
+    "promotion": {
+      "ventes du jour": 0.104,
+      "ventes de la veille": 0.075,
+      "ventes à j-7": 0.031,
+      "heures en rupture": 0.031,
+      "rupture de la veille": 0.016,
+      "profondeur de remise": 0.834,
+      "promotion": 1.0,
+      "week-end / férié": 0.018,
+      "pluie": 0.009,
+      "température": 0.027,
+      "humidité": -0.004,
+      "vent": -0.019
+    },
+    "week-end / férié": {
+      "ventes du jour": 0.117,
+      "ventes de la veille": 0.023,
+      "ventes à j-7": 0.089,
+      "heures en rupture": 0.014,
+      "rupture de la veille": -0.048,
+      "profondeur de remise": 0.019,
+      "promotion": 0.018,
+      "week-end / férié": 1.0,
+      "pluie": 0.024,
+      "température": -0.002,
+      "humidité": 0.026,
+      "vent": -0.058
+    },
+    "pluie": {
+      "ventes du jour": 0.037,
+      "ventes de la veille": 0.034,
+      "ventes à j-7": 0.028,
+      "heures en rupture": 0.017,
+      "rupture de la veille": 0.015,
+      "profondeur de remise": 0.023,
+      "promotion": 0.009,
+      "week-end / férié": 0.024,
+      "pluie": 1.0,
+      "température": 0.371,
+      "humidité": 0.732,
+      "vent": 0.079
+    },
+    "température": {
+      "ventes du jour": 0.066,
+      "ventes de la veille": 0.061,
+      "ventes à j-7": 0.057,
+      "heures en rupture": -0.061,
+      "rupture de la veille": -0.064,
+      "profondeur de remise": 0.066,
+      "promotion": 0.027,
+      "week-end / férié": -0.002,
+      "pluie": 0.371,
+      "température": 1.0,
+      "humidité": 0.108,
+      "vent": -0.046
+    },
+    "humidité": {
+      "ventes du jour": 0.03,
+      "ventes de la veille": 0.028,
+      "ventes à j-7": 0.02,
+      "heures en rupture": 0.046,
+      "rupture de la veille": 0.039,
+      "profondeur de remise": 0.003,
+      "promotion": -0.004,
+      "week-end / férié": 0.026,
+      "pluie": 0.732,
+      "température": 0.108,
+      "humidité": 1.0,
+      "vent": 0.146
+    },
+    "vent": {
+      "ventes du jour": -0.012,
+      "ventes de la veille": -0.019,
+      "ventes à j-7": -0.016,
+      "heures en rupture": -0.007,
+      "rupture de la veille": -0.006,
+      "profondeur de remise": -0.004,
+      "promotion": -0.019,
+      "week-end / férié": -0.058,
+      "pluie": 0.079,
+      "température": -0.046,
+      "humidité": 0.146,
+      "vent": 1.0
+    }
+  },
+  "pearson_intra_serie_avec_ventes": {
+    "sale_amount": 1.0,
+    "stock_hour6_22_cnt": -0.218,
+    "remise": 0.235,
+    "activity_flag": 0.118,
+    "holiday_flag": 0.145,
+    "precpt": 0.063,
+    "avg_temperature": 0.114
+  },
+  "acf_ventes_mediane": {
+    "1": 0.223,
+    "2": 0.15,
+    "3": 0.116,
+    "4": 0.107,
+    "5": 0.095,
+    "6": 0.137,
+    "7": 0.181,
+    "8": 0.118,
+    "9": 0.051,
+    "10": 0.033,
+    "11": 0.029,
+    "12": 0.029,
+    "13": 0.068,
+    "14": 0.102,
+    "15": 0.059,
+    "16": 0.002,
+    "17": -0.006,
+    "18": -0.007,
+    "19": -0.007,
+    "20": 0.026,
+    "21": 0.07,
+    "22": 0.03,
+    "23": -0.012,
+    "24": -0.03,
+    "25": -0.03,
+    "26": -0.027,
+    "27": 0.006,
+    "28": 0.034
+  },
+  "acf_rupture_mediane": {
+    "1": 0.239,
+    "2": 0.078,
+    "3": 0.056,
+    "4": 0.037,
+    "5": 0.031,
+    "6": 0.026,
+    "7": 0.016,
+    "8": 0.017,
+    "9": 0.011,
+    "10": 0.008,
+    "11": 0.006,
+    "12": 0.006,
+    "13": 0.002,
+    "14": 0.01,
+    "15": -0.001,
+    "16": -0.011,
+    "17": -0.017,
+    "18": -0.017,
+    "19": -0.017,
+    "20": -0.013,
+    "21": -0.007,
+    "22": -0.013,
+    "23": -0.021,
+    "24": -0.028,
+    "25": -0.03,
+    "26": -0.026,
+    "27": -0.018,
+    "28": -0.01
+  },
+  "acf_borne_5pct": 0.207,
+  "spearman_vente_j1": 0.59,
+  "spearman_vente_j7": 0.561,
+  "indice_heure_jour_max": {
+    "jour": "dim.",
+    "heure": 9,
+    "valeur": 2.77
+  },
+  "correlation_profils_horaires_entre_jours_min": 0.888,
+  "quartiles_vente_rel_par_jour": {
+    "lun.": [
+      0.617,
+      0.911,
+      1.244
+    ],
+    "mar.": [
+      0.632,
+      0.928,
+      1.264
+    ],
+    "mer.": [
+      0.581,
+      0.862,
+      1.179
+    ],
+    "jeu.": [
+      0.55,
+      0.824,
+      1.133
+    ],
+    "ven.": [
+      0.595,
+      0.879,
+      1.2
+    ],
+    "sam.": [
+      0.761,
+      1.102,
+      1.48
+    ],
+    "dim.": [
+      0.786,
+      1.142,
+      1.537
+    ]
+  },
+  "rupture_par_remise_pct": {
+    "0": 20.26,
+    "0-10": 17.3,
+    "10-20": 20.37,
+    "20-30": 20.55,
+    ">30": 20.31
+  },
+  "rupture_par_promo_pct": {
+    "0": 19.46,
+    "1": 20.56
+  },
+  "rupture_selon_rupture_veille_pct": {
+    "False": 11.76,
+    "True": 29.96
+  }
+}

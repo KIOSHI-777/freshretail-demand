@@ -43,6 +43,7 @@ pip install -r requirements.txt
 python src/00_telecharger_donnees.py
 python src/01_controle_donnees.py
 python src/02_exploration.py
+python src/03_correlations.py
 ```
 
 ## Organisation du dépôt
@@ -55,7 +56,8 @@ freshretail-demand/
 │   ├── utils.py                   chargement des données, style des figures
 │   ├── 00_telecharger_donnees.py  téléchargement depuis Hugging Face
 │   ├── 01_controle_donnees.py     contrôle d'intégrité des données
-│   └── 02_exploration.py          analyse exploratoire (figures E01 à E10)
+│   ├── 02_exploration.py          analyse exploratoire (figures E01 à E10)
+│   └── 03_correlations.py         corrélations et autocorrélation (figures E11 à E16)
 ├── results/         résultats chiffrés (JSON)
 ├── figures/         figures (PDF et PNG)
 └── models/          modèles entraînés

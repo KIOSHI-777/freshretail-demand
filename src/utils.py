@@ -24,7 +24,8 @@ def style():
 
 
 def sauver(fig, nom):
-    fig.tight_layout()
+    if fig.get_layout_engine() is None:
+        fig.tight_layout()
     fig.savefig(FIGURES / f"{nom}.pdf", bbox_inches="tight")
     fig.savefig(FIGURES / f"{nom}.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
