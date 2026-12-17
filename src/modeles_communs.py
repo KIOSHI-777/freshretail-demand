@@ -12,6 +12,20 @@ ORDRE = ["apprentissage", "V1", "V2", "V3", "test"]
 CIBLES = {"demande": "cible_demande", "ventes": "cible_ventes"}
 IDS = ["city_id", "store_id", "product_id", "management_group_id", "first_category_id",
        "second_category_id", "third_category_id"]
+HIST = ["d_j1", "d_j2", "d_j7", "d_j14", "d_moy7", "d_moy14", "d_moy28", "d_et7", "d_meme_jour4",
+        "v_j1", "v_j7", "v_moy7", "v_moy28", "rupt_j1", "rupt_moy7", "part_perdue_moy7"]
+CONNUES = ["ferie_weekend", "promotion", "remise", "remise_manquante",
+           "precpt", "avg_temperature", "avg_humidity", "avg_wind_level"]
+TOUTES = HIST + ["jour_semaine"] + CONNUES + IDS
+
+
+def matrice_arbres(d, categorielle=False):
+    """Table des 32 variables pour les modèles à arbres (identifiants en catégories pour XGBoost)."""
+    M = d[TOUTES].copy()
+    if categorielle:
+        for c in IDS + ["jour_semaine"]:
+            M[c] = M[c].astype("category")
+    return M
 
 
 def charger_table():

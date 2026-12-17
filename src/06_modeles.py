@@ -8,12 +8,11 @@ Pour chaque modèle :
      puis évalué une seule fois sur la semaine de test.
 
 Usage : python src/06_modeles.py [nom_du_modele ...]   (sans argument : tous les modèles)
-Sorties : results/06_modeles.json, data/processed/predictions_test.parquet, models/*.joblib
+Sorties : results/06_modeles.json, data/processed/predictions_test.parquet
 """
 import itertools
 import sys
 
-import joblib
 import numpy as np
 import pandas as pd
 import xgboost as xgb
@@ -23,14 +22,10 @@ from sklearn.neighbors import KNeighborsRegressor
 from sklearn.preprocessing import StandardScaler
 
 from config import DATA_PROCESSED, MODELES, SEED
-from modeles_communs import CIBLES, IDS, PLIS, Chrono, Journal, charger_table, masques, metriques
+from modeles_communs import (CIBLES, CONNUES, HIST, PLIS, TOUTES, Chrono, Journal, charger_table, masques,
+                             matrice_arbres, metriques)
 
 X = charger_table()
-HIST = ["d_j1", "d_j2", "d_j7", "d_j14", "d_moy7", "d_moy14", "d_moy28", "d_et7", "d_meme_jour4",
-        "v_j1", "v_j7", "v_moy7", "v_moy28", "rupt_j1", "rupt_moy7", "part_perdue_moy7"]
-CONNUES = ["ferie_weekend", "promotion", "remise", "remise_manquante",
-           "precpt", "avg_temperature", "avg_humidity", "avg_wind_level"]
-TOUTES = HIST + ["jour_semaine"] + CONNUES + IDS
 journal = Journal("06_modeles.json")
 
 
@@ -51,14 +46,6 @@ def matrice_knn(d):
     M = d[["d_moy7", "d_moy28", "d_j1", "d_j7", "d_meme_jour4", "d_et7", "remise", "ferie_weekend", "promotion"]].astype(np.float32).copy()
     M["jour_sin"] = np.sin(2 * np.pi * d.jour_semaine / 7).astype(np.float32)
     M["jour_cos"] = np.cos(2 * np.pi * d.jour_semaine / 7).astype(np.float32)
-    return M
-
-
-def matrice_arbres(d, categorielle=False):
-    M = d[TOUTES].copy()
-    if categorielle:
-        for c in IDS + ["jour_semaine"]:
-            M[c] = M[c].astype("category")
     return M
 
 

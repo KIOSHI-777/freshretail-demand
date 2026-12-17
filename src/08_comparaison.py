@@ -17,7 +17,7 @@ from scipy import stats
 
 from config import DATA_PROCESSED, RESULTATS
 from modeles_communs import metriques
-from utils import BLEU, BRIQUE, GRIS, OR, OR_CLAIR, SARCELLE, SARCELLE_CLAIR, ecrire_json, sauver, style
+from utils import BLEU, BRIQUE, GRIS, OR, OR_CLAIR, SARCELLE, ecrire_json, sauver, style
 
 style()
 R6 = json.loads((RESULTATS / "06_modeles.json").read_text())

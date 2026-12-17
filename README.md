@@ -49,6 +49,7 @@ python src/05_variables_et_references.py
 python src/06_modeles.py           # linéaires, KNN, random forest, XGBoost (processeur, environ 1 h)
 python src/07_lstm.py              # LSTM, sur GPU de préférence (quelques minutes sur une GTX 1660 Ti)
 python src/08_comparaison.py
+python src/10_illustrations.py     # arbre, chemin du Lasso, voisins du KNN (figures des rapports)
 ```
 
 ## Organisation du dépôt
@@ -68,7 +69,8 @@ freshretail-demand/
 │   ├── modeles_communs.py         découpage, mesures d'erreur, journal des résultats
 │   ├── 06_modeles.py              réglage et test des modèles classiques
 │   ├── 07_lstm.py                 réglage et test du LSTM (PyTorch)
-│   └── 08_comparaison.py          comparaison, test de Diebold-Mariano (figures M01 à M07)
+│   ├── 08_comparaison.py          comparaison, test de Diebold-Mariano (figures M01 à M07)
+│   └── 10_illustrations.py        illustrations des modèles sur nos données (figures I01, I02)
 ├── results/         résultats chiffrés (JSON)
 ├── figures/         figures (PDF et PNG)
 └── models/          modèles entraînés

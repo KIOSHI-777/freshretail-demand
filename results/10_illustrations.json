@@ -1,0 +1,142 @@
+{
+  "racine": {
+    "n": 500000,
+    "prevision": 1.253,
+    "variable": "d_meme_jour4",
+    "seuil": 3.622,
+    "gauche": {
+      "n": 479987,
+      "prevision": 1.029,
+      "variable": "d_moy7",
+      "seuil": 1.532,
+      "gauche": {
+        "n": 400616,
+        "prevision": 0.793,
+        "variable": "d_moy14",
+        "seuil": 0.863,
+        "gauche": {
+          "n": 268474,
+          "prevision": 0.634
+        },
+        "droite": {
+          "n": 132142,
+          "prevision": 1.117
+        }
+      },
+      "droite": {
+        "n": 79371,
+        "prevision": 2.219,
+        "variable": "d_moy7",
+        "seuil": 2.442,
+        "gauche": {
+          "n": 53610,
+          "prevision": 1.862
+        },
+        "droite": {
+          "n": 25761,
+          "prevision": 2.964
+        }
+      }
+    },
+    "droite": {
+      "n": 20013,
+      "prevision": 6.624
+    }
+  },
+  "echantillon": 500000,
+  "test_demande": {
+    "wape": 0.3897162671232233,
+    "mae": 0.5408690646799571,
+    "rmse": 1.4608659017807635,
+    "biais": -0.02504278020251866
+  },
+  "lasso_chemin": {
+    "d_j1": {
+      "entree_alpha": 0.6614740641230149
+    },
+    "d_j2": {
+      "entree_alpha": 0.029809793965647275
+    },
+    "d_j7": {
+      "entree_alpha": 0.2894266124716751
+    },
+    "d_j14": {
+      "entree_alpha": 0.008627747685955867
+    },
+    "d_moy7": {
+      "entree_alpha": 1.0
+    },
+    "d_moy14": {
+      "entree_alpha": 0.0016517667439704582
+    },
+    "d_moy28": {
+      "entree_alpha": 0.00307029062975785
+    },
+    "d_et7": {
+      "entree_alpha": 0.01971840556512643
+    },
+    "d_meme_jour4": {
+      "entree_alpha": 1.0
+    },
+    "v_j1": {
+      "entree_alpha": 0.002030917620904735
+    },
+    "v_j7": {
+      "entree_alpha": 0.0005878016072274912
+    },
+    "v_moy7": {
+      "entree_alpha": 0.0013433993325989001
+    },
+    "v_moy28": {
+      "entree_alpha": 0.0037750532053243955
+    },
+    "rupt_j1": {
+      "entree_alpha": 0.0016517667439704582
+    },
+    "rupt_moy7": {
+      "entree_alpha": 0.010608183551394482
+    },
+    "part_perdue_moy7": {
+      "entree_alpha": 0.010608183551394482
+    },
+    "jour_semaine": {
+      "entree_alpha": 0.008627747685955867
+    },
+    "ferie_weekend": {
+      "entree_alpha": 0.0837677640068292
+    },
+    "promotion": {
+      "entree_alpha": 0.0037750532053243955
+    },
+    "remise": {
+      "entree_alpha": 0.06812920690579612
+    },
+    "remise_manquante": {
+      "entree_alpha": 0.05541020330009492
+    },
+    "precpt": {
+      "entree_alpha": 0.024244620170823284
+    },
+    "avg_temperature": {
+      "entree_alpha": 0.00701703828670383
+    },
+    "avg_humidity": {
+      "entree_alpha": 0.0016517667439704582
+    },
+    "avg_wind_level": {
+      "entree_alpha": 0.0008886238162743407
+    }
+  },
+  "knn_exemple": {
+    "jour": [
+      2.0,
+      2.6
+    ],
+    "k": 30,
+    "prevision": 2.243016004562378,
+    "demande_voisins_min_max": [
+      0.5429521203041077,
+      3.8824644088745117
+    ]
+  }
+}
