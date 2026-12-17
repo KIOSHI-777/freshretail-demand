@@ -45,6 +45,7 @@ python src/01_controle_donnees.py
 python src/02_exploration.py
 python src/03_correlations.py
 python src/04_reconstitution_demande.py
+python src/05_variables_et_references.py
 ```
 
 ## Organisation du dépôt
@@ -59,7 +60,8 @@ freshretail-demand/
 │   ├── 01_controle_donnees.py     contrôle d'intégrité des données
 │   ├── 02_exploration.py          analyse exploratoire (figures E01 à E10)
 │   ├── 03_correlations.py         corrélations et autocorrélation (figures E11 à E16)
-│   └── 04_reconstitution_demande.py  demande pendant les ruptures et validation (figures R01 à R07)
+│   ├── 04_reconstitution_demande.py  demande pendant les ruptures et validation (figures R01 à R07)
+│   └── 05_variables_et_references.py variables sans fuite, découpage temporel, modèles naïfs (V01 à V04)
 ├── results/         résultats chiffrés (JSON)
 ├── figures/         figures (PDF et PNG)
 └── models/          modèles entraînés
