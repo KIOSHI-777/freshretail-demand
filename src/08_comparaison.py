@@ -25,8 +25,9 @@ R7 = json.loads((RESULTATS / "07_lstm.json").read_text()) if (RESULTATS / "07_ls
 R5 = json.loads((RESULTATS / "05_references.json").read_text())
 cles = ["store_id", "product_id", "dt"]
 P = pd.read_parquet(DATA_PROCESSED / "predictions_test.parquet")
-if (DATA_PROCESSED / "predictions_lstm_test.parquet").exists():
-    L = pd.read_parquet(DATA_PROCESSED / "predictions_lstm_test.parquet")
+F_LSTM = [f for f in (DATA_PROCESSED / "predictions_lstm_test.parquet", RESULTATS / "predictions_lstm_test.parquet") if f.exists()]
+if F_LSTM:
+    L = pd.read_parquet(F_LSTM[0])
     P = P.merge(L, on=cles, how="left", validate="one_to_one")
 Xv = pd.read_parquet(DATA_PROCESSED / "variables.parquet", columns=cles + ["periode", "d_moy7", "v_moy7"])
 Xv = Xv[Xv.periode == "test"].drop(columns="periode")
@@ -83,21 +84,31 @@ ax.axvline(wd[0], color=GRIS, lw=0.8, ls="--")
 ax.set_yticks(y, modeles)
 ax.set(xlabel="WAPE sur la semaine de test (%)", title="Erreur de chaque modèle sur la semaine de test",
        xlim=(0, max(np.nanmax(wv), max(wd)) * 1.15))
-ax.legend(fontsize=7.5, loc="lower right")
+from matplotlib.patches import Patch
+ax.legend(handles=[Patch(color=SARCELLE, label="cible : demande reconstituée"),
+                   Patch(color=OR_CLAIR, label="cible : ventes observées"),
+                   plt.Line2D([], [], color=GRIS, ls="--", lw=0.8, label="référence (moyenne 7 jours, demande)")],
+          fontsize=7.5, loc="upper center", ncol=3, bbox_to_anchor=(0.45, -0.16))
 ax.grid(axis="y", visible=False)
 sauver(fig, "M01_erreurs_test")
 
 # ---------------------------------------------------------------- M02 : validation contre test
-fig, ax = plt.subplots(figsize=(5.2, 4.0))
-for m in modeles:
-    v, t = C["tableau"][m]["validation"] * 100, C["tableau"][m]["demande"]["wape"] * 100
-    ax.scatter(v, t, s=40, color=BLEU if m == meilleur else (GRIS if m == "Moyenne 7 jours" else SARCELLE), zorder=3)
-    ax.annotate(m, (v, t), xytext=(5, -3), textcoords="offset points", fontsize=7.5)
-lo = min(min(C["tableau"][m]["demande"]["wape"], C["tableau"][m]["validation"]) for m in modeles) * 100 - 1
-hi = max(max(C["tableau"][m]["demande"]["wape"], C["tableau"][m]["validation"]) for m in modeles) * 100 + 1
-ax.plot([lo, hi], [lo, hi], color=GRIS, lw=0.8, ls="--")
-ax.set(xlabel="WAPE de validation, moyenne V1-V3 (%)", ylabel="WAPE de test (%)", title="Validation et test",
-       xlim=(lo, hi + 2.5), ylim=(lo, hi))
+fig, ax = plt.subplots(figsize=(7.4, 3.2))
+ordre_v = sorted(modeles, key=lambda m: -C["tableau"][m]["validation"])
+yy = np.arange(len(ordre_v))
+v = [C["tableau"][m]["validation"] * 100 for m in ordre_v]
+t = [C["tableau"][m]["demande"]["wape"] * 100 for m in ordre_v]
+for yi, a, b in zip(yy, v, t):
+    ax.plot([a, b], [yi, yi], color=GRIS, lw=1.2, zorder=1)
+ax.scatter(v, yy, s=45, color=SARCELLE, zorder=2, label="validation (moyenne V1-V3)")
+ax.scatter(t, yy, s=45, color=BRIQUE, zorder=2, label="semaine de test")
+for yi, a, b in zip(yy, v, t):
+    ax.text(max(a, b) + 0.12, yi, f"{a:.1f} → {b:.1f}".replace(".", ","), va="center", fontsize=7.2, color=BLEU)
+ax.set_yticks(yy, ordre_v)
+ax.set(xlabel="WAPE sur la demande (%)", title="Le classement de validation se retrouve sur le test",
+       xlim=(min(v + t) - 0.6, max(v + t) + 1.6))
+ax.legend(fontsize=7.5, loc="upper center", ncol=2, bbox_to_anchor=(0.5, -0.2), frameon=False)
+ax.grid(axis="y", visible=False)
 sauver(fig, "M02_validation_test")
 
 # ---------------------------------------------------------------- M03 : ce que les modèles utilisent
@@ -151,27 +162,28 @@ for i in range(n):
     for j in range(n):
         if i != j:
             etoile = "" if Mp[i, j] >= 0.05 else ("*" if Mp[i, j] >= 0.01 else ("**" if Mp[i, j] >= 0.001 else "***"))
-            ax.text(j, i, f"{Mx[i, j]:+.1f}{etoile}".replace(".", ","), ha="center", va="center", fontsize=7)
+            ax.text(j, i, (f"{Mx[i, j]:+.1f}" if abs(Mx[i, j]) >= 0.05 else "0,0").replace(".", ",") + etoile, ha="center", va="center", fontsize=7)
 ax.set_xticks(range(n), modeles, rotation=40, ha="right", fontsize=7.5)
 ax.set_yticks(range(n), modeles, fontsize=7.5)
 ax.grid(False)
-ax.set_title("Écart de WAPE ligne - colonne (points) et test de Diebold-Mariano", fontsize=9)
+ax.set_title("Écart de WAPE, ligne moins colonne (points)", fontsize=9.5)
 sauver(fig, "M04_diebold_mariano")
 
 # ---------------------------------------------------------------- M05 : erreur selon la rupture du jour
 groupes = pd.cut(P.heures_rupture, [-1, 0, 4, 8, 12, 15, 16], labels=["0", "1-4", "5-8", "9-12", "13-15", "16"])
-choix = [m for m in ["Moyenne 7 jours", "Ridge", meilleur] if m in modeles]
+choix = [m for m in ["Moyenne 7 jours", "Ridge", "XGBoost", "LSTM"] if m in modeles]
 choix = list(dict.fromkeys(choix))
 fig, ax = plt.subplots(figsize=(7.4, 3.0))
 larg = 0.8 / len(choix)
 for k, m in enumerate(choix):
     w = P.assign(e=err[m]).groupby(groupes, observed=True).apply(lambda g: g.e.sum() / g.cible_demande.sum() * 100, include_groups=False)
     ax.bar(np.arange(len(w)) + (k - (len(choix) - 1) / 2) * larg, w.values, larg,
-           color=[GRIS, SARCELLE, BLEU][k], label=m)
+           color=[GRIS, SARCELLE, BLEU, OR][k], label=m)
     C.setdefault("wape_par_rupture", {})[m] = w.round(2).to_dict()
 ax.set_xticks(range(len(w)), w.index.astype(str))
 ax.set(xlabel="heures de rupture le jour prévu", ylabel="WAPE (%)", title="Erreur selon la rupture du jour prévu")
-ax.legend(fontsize=7.5, ncol=3)
+ax.legend(fontsize=7.5, ncol=len(choix), loc="upper center")
+ax.set_ylim(0, ax.get_ylim()[1] * 1.18)
 sauver(fig, "M05_erreur_selon_rupture")
 
 # ---------------------------------------------------------------- M06 : la semaine de test, jour par jour
@@ -179,10 +191,11 @@ j = P.groupby("dt")[["cible_demande"] + [f"{m}|demande" for m in choix]].sum()
 fig, ax = plt.subplots(figsize=(7.4, 2.9))
 ax.plot(j.index, j.cible_demande / 1e3, color=BRIQUE, lw=2, marker="o", ms=4, label="demande reconstituée")
 for k, m in enumerate(choix):
-    ax.plot(j.index, j[f"{m}|demande"] / 1e3, color=[GRIS, SARCELLE, BLEU][k], lw=1.3, ls=["--", ":", "-"][k], label=m)
+    ax.plot(j.index, j[f"{m}|demande"] / 1e3, color=[GRIS, SARCELLE, BLEU, OR][k], lw=1.3, ls=["--", ":", "-", "-."][k], label=m)
 ax.set(ylabel="total du jour (milliers)", title="Semaine de test : demande totale et prévisions")
-ax.legend(fontsize=7.5, ncol=2)
-fig.autofmt_xdate()
+JOURS = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."]
+ax.set_xticks(j.index, [f"{JOURS[d.dayofweek]} {d:%d/%m}" for d in pd.to_datetime(j.index)])
+ax.legend(fontsize=7.5, ncol=len(choix) + 1, loc="upper center", bbox_to_anchor=(0.5, -0.12), frameon=False)
 sauver(fig, "M06_semaine_test")
 C["semaine_test_totaux"] = {str(k.date()): {c: round(float(v), 1) for c, v in r.items()} for k, r in j.iterrows()}
 

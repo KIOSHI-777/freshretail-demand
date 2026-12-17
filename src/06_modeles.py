@@ -32,7 +32,6 @@ CONNUES = ["ferie_weekend", "promotion", "remise", "remise_manquante",
            "precpt", "avg_temperature", "avg_humidity", "avg_wind_level"]
 TOUTES = HIST + ["jour_semaine"] + CONNUES + IDS
 journal = Journal("06_modeles.json")
-rng = np.random.default_rng(SEED)
 
 
 # ---------------------------------------------------------------- matrices
@@ -93,7 +92,7 @@ class KNN:
         self.k = k
 
     def fit(self, d, y):
-        idx = rng.choice(len(d), size=min(self.N_APP, len(d)), replace=False)
+        idx = np.random.default_rng(SEED).choice(len(d), size=min(self.N_APP, len(d)), replace=False)
         M = matrice_knn(d.iloc[idx])
         self.sc = StandardScaler().fit(M)
         self.m = KNeighborsRegressor(n_neighbors=self.k, weights="distance", algorithm="kd_tree", n_jobs=-1)
@@ -153,8 +152,8 @@ GRILLES = {
     "Régression linéaire": [dict()],
     "Ridge": [dict(alpha=a) for a in [1e2, 1e4, 1e5, 1e6]],
     "Lasso": [dict(alpha=a) for a in [1e-4, 1e-3, 1e-2, 3e-2]],
-    "KNN": [dict(k=k) for k in [10, 30, 100]],
-    "Random forest": [dict(min_samples_leaf=l, max_features=f) for l, f in [(10, 0.33), (50, 0.33), (50, 0.6)]],
+    "KNN": [dict(k=k) for k in [10, 30, 100, 300]],
+    "Random forest": [dict(min_samples_leaf=l, max_features=f) for l, f in [(5, 0.33), (10, 0.33), (50, 0.33), (50, 0.6)]],
     "XGBoost": [dict(objectif=o, profondeur=p) for o, p in itertools.product(["l2", "l1", "tweedie"], [6, 10])],
 }
 

@@ -1,0 +1,409 @@
+{
+  "modeles": [
+    "Moyenne 7 jours",
+    "Régression linéaire",
+    "Ridge",
+    "Lasso",
+    "KNN",
+    "Random forest",
+    "XGBoost"
+  ],
+  "tableau": {
+    "Moyenne 7 jours": {
+      "demande": {
+        "wape": 0.3037557249984823,
+        "mae": 0.4215684299859218,
+        "rmse": 0.6714508319083035,
+        "biais": 0.0008309618441304177
+      },
+      "ventes": {
+        "wape": 0.3460900334668547,
+        "mae": 0.4129037267780437,
+        "rmse": 0.694752502634017,
+        "biais": 0.0025000392549082264
+      },
+      "validation": 0.3094775120545295
+    },
+    "Régression linéaire": {
+      "demande": {
+        "wape": 0.27603991246780235,
+        "mae": 0.3831029440287394,
+        "rmse": 0.5881320294672034,
+        "biais": -0.018487029790869927
+      },
+      "ventes": {
+        "wape": 0.32270489193777185,
+        "mae": 0.38500401527272804,
+        "rmse": 0.6403870199608632,
+        "biais": -0.01964803416165228
+      },
+      "validation": 0.28899534501556884,
+      "retenu": "défaut"
+    },
+    "Ridge": {
+      "demande": {
+        "wape": 0.2752449298414903,
+        "mae": 0.38199962465050497,
+        "rmse": 0.5874349709810761,
+        "biais": -0.021502332719955938
+      },
+      "ventes": {
+        "wape": 0.32276280652466965,
+        "mae": 0.38507311044003284,
+        "rmse": 0.6414368544103661,
+        "biais": -0.022950166062527942
+      },
+      "validation": 0.2882371147445812,
+      "retenu": "alpha=10000.0"
+    },
+    "Lasso": {
+      "demande": {
+        "wape": 0.27528375818369644,
+        "mae": 0.38205351269907717,
+        "rmse": 0.5872869270466874,
+        "biais": -0.022907574949381903
+      },
+      "ventes": {
+        "wape": 0.32301618647182195,
+        "mae": 0.3853754061271463,
+        "rmse": 0.6419297378911127,
+        "biais": -0.022732024245795616
+      },
+      "validation": 0.28865333422956757,
+      "retenu": "alpha=0.001"
+    },
+    "KNN": {
+      "demande": {
+        "wape": 0.2786693815809879,
+        "mae": 0.38675226180126093,
+        "rmse": 0.6075953772063425,
+        "biais": -0.04733047989716458
+      },
+      "ventes": {
+        "wape": 0.34932881886591904,
+        "mae": 0.4167677691721916,
+        "rmse": 0.7489301278396852,
+        "biais": -0.0721867254353772
+      },
+      "validation": 0.2892546216695146,
+      "retenu": "k=100"
+    },
+    "Random forest": {
+      "demande": {
+        "wape": 0.2691111461015274,
+        "mae": 0.37348683174382896,
+        "rmse": 0.5720017786443423,
+        "biais": -0.016239036279782893
+      },
+      "ventes": {
+        "wape": 0.31420820996667925,
+        "mae": 0.3748670239934112,
+        "rmse": 0.6310724357506828,
+        "biais": -0.014924597977617957
+      },
+      "validation": 0.2804302992999346,
+      "retenu": "min_samples_leaf=5, max_features=0.33"
+    },
+    "XGBoost": {
+      "demande": {
+        "wape": 0.26447090249201793,
+        "mae": 0.3670468536554394,
+        "rmse": 0.5711782344376006,
+        "biais": -0.03531295208685425
+      },
+      "ventes": {
+        "wape": 0.31245505732341206,
+        "mae": 0.3727754201042021,
+        "rmse": 0.6608117022305608,
+        "biais": -0.04640954881936379
+      },
+      "validation": 0.2743014200493996,
+      "retenu": "objectif=l2, profondeur=6"
+    }
+  },
+  "meilleur": "XGBoost",
+  "diebold_mariano": {
+    "Moyenne 7 jours | Régression linéaire": {
+      "stat": 65.77687414480903,
+      "p": 0.0,
+      "ecart_wape_points": 2.7715816497802734
+    },
+    "Moyenne 7 jours | Ridge": {
+      "stat": 66.72969158620366,
+      "p": 0.0,
+      "ecart_wape_points": 2.851078748703003
+    },
+    "Moyenne 7 jours | Lasso": {
+      "stat": 66.70488323082354,
+      "p": 0.0,
+      "ecart_wape_points": 2.8471994400024414
+    },
+    "Moyenne 7 jours | KNN": {
+      "stat": 56.60685833052463,
+      "p": 0.0,
+      "ecart_wape_points": 2.5086371898651123
+    },
+    "Moyenne 7 jours | Random forest": {
+      "stat": 80.53928740953626,
+      "p": 0.0,
+      "ecart_wape_points": 3.464458465576172
+    },
+    "Moyenne 7 jours | XGBoost": {
+      "stat": 79.0149122123685,
+      "p": 0.0,
+      "ecart_wape_points": 3.928483009338379
+    },
+    "Régression linéaire | Moyenne 7 jours": {
+      "stat": -65.77687414480903,
+      "p": 0.0,
+      "ecart_wape_points": -2.7715816497802734
+    },
+    "Régression linéaire | Ridge": {
+      "stat": 19.52981365383362,
+      "p": 6.126256099768439e-85,
+      "ecart_wape_points": 0.07949712127447128
+    },
+    "Régression linéaire | Lasso": {
+      "stat": 16.764706700310086,
+      "p": 4.421908263100077e-63,
+      "ecart_wape_points": 0.07561780512332916
+    },
+    "Régression linéaire | KNN": {
+      "stat": -10.139853755098143,
+      "p": 3.6764956602292564e-24,
+      "ecart_wape_points": -0.26294460892677307
+    },
+    "Régression linéaire | Random forest": {
+      "stat": 34.48877761598013,
+      "p": 1.1817178348859098e-260,
+      "ecart_wape_points": 0.692876935005188
+    },
+    "Régression linéaire | XGBoost": {
+      "stat": 36.668473355461686,
+      "p": 2.3235522982576417e-294,
+      "ecart_wape_points": 1.156901240348816
+    },
+    "Ridge | Moyenne 7 jours": {
+      "stat": -66.72969158620366,
+      "p": 0.0,
+      "ecart_wape_points": -2.851078748703003
+    },
+    "Ridge | Régression linéaire": {
+      "stat": -19.52981365383362,
+      "p": 6.126256099768439e-85,
+      "ecart_wape_points": -0.07949712127447128
+    },
+    "Ridge | Lasso": {
+      "stat": -2.1026801555861168,
+      "p": 0.035493737886124886,
+      "ecart_wape_points": -0.0038793208077549934
+    },
+    "Ridge | KNN": {
+      "stat": -13.720494550898254,
+      "p": 7.654152805480091e-43,
+      "ecart_wape_points": -0.34244173765182495
+    },
+    "Ridge | Random forest": {
+      "stat": 30.824974986041852,
+      "p": 1.2128726406160276e-208,
+      "ecart_wape_points": 0.6133797764778137
+    },
+    "Ridge | XGBoost": {
+      "stat": 34.42644796385013,
+      "p": 1.0140182903326331e-259,
+      "ecart_wape_points": 1.0774041414260864
+    },
+    "Lasso | Moyenne 7 jours": {
+      "stat": -66.70488323082354,
+      "p": 0.0,
+      "ecart_wape_points": -2.8471994400024414
+    },
+    "Lasso | Régression linéaire": {
+      "stat": -16.764706700310086,
+      "p": 4.421908263100077e-63,
+      "ecart_wape_points": -0.07561780512332916
+    },
+    "Lasso | Ridge": {
+      "stat": 2.1026801555861168,
+      "p": 0.035493737886124886,
+      "ecart_wape_points": 0.0038793208077549934
+    },
+    "Lasso | KNN": {
+      "stat": -13.707407017387725,
+      "p": 9.167591256985162e-43,
+      "ecart_wape_points": -0.3385624289512634
+    },
+    "Lasso | Random forest": {
+      "stat": 31.232471629501344,
+      "p": 3.862426673171343e-214,
+      "ecart_wape_points": 0.61725914478302
+    },
+    "Lasso | XGBoost": {
+      "stat": 34.58097938003356,
+      "p": 4.8807421112696135e-262,
+      "ecart_wape_points": 1.081283450126648
+    },
+    "KNN | Moyenne 7 jours": {
+      "stat": -56.60685833052463,
+      "p": 0.0,
+      "ecart_wape_points": -2.5086371898651123
+    },
+    "KNN | Régression linéaire": {
+      "stat": 10.139853755098143,
+      "p": 3.6764956602292564e-24,
+      "ecart_wape_points": 0.26294460892677307
+    },
+    "KNN | Ridge": {
+      "stat": 13.720494550898254,
+      "p": 7.654152805480091e-43,
+      "ecart_wape_points": 0.34244173765182495
+    },
+    "KNN | Lasso": {
+      "stat": 13.707407017387725,
+      "p": 9.167591256985162e-43,
+      "ecart_wape_points": 0.3385624289512634
+    },
+    "KNN | Random forest": {
+      "stat": 36.28298990137304,
+      "p": 3.000953663443669e-288,
+      "ecart_wape_points": 0.9558215737342834
+    },
+    "KNN | XGBoost": {
+      "stat": 41.03982896559413,
+      "p": 0.0,
+      "ecart_wape_points": 1.4198458194732666
+    },
+    "Random forest | Moyenne 7 jours": {
+      "stat": -80.53928740953626,
+      "p": 0.0,
+      "ecart_wape_points": -3.464458465576172
+    },
+    "Random forest | Régression linéaire": {
+      "stat": -34.48877761598013,
+      "p": 1.1817178348859098e-260,
+      "ecart_wape_points": -0.692876935005188
+    },
+    "Random forest | Ridge": {
+      "stat": -30.824974986041852,
+      "p": 1.2128726406160276e-208,
+      "ecart_wape_points": -0.6133797764778137
+    },
+    "Random forest | Lasso": {
+      "stat": -31.232471629501344,
+      "p": 3.862426673171343e-214,
+      "ecart_wape_points": -0.61725914478302
+    },
+    "Random forest | KNN": {
+      "stat": -36.28298990137304,
+      "p": 3.000953663443669e-288,
+      "ecart_wape_points": -0.9558215737342834
+    },
+    "Random forest | XGBoost": {
+      "stat": 16.577853680722452,
+      "p": 1.0076381689990015e-61,
+      "ecart_wape_points": 0.4640243351459503
+    },
+    "XGBoost | Moyenne 7 jours": {
+      "stat": -79.0149122123685,
+      "p": 0.0,
+      "ecart_wape_points": -3.928483009338379
+    },
+    "XGBoost | Régression linéaire": {
+      "stat": -36.668473355461686,
+      "p": 2.3235522982576417e-294,
+      "ecart_wape_points": -1.156901240348816
+    },
+    "XGBoost | Ridge": {
+      "stat": -34.42644796385013,
+      "p": 1.0140182903326331e-259,
+      "ecart_wape_points": -1.0774041414260864
+    },
+    "XGBoost | Lasso": {
+      "stat": -34.58097938003356,
+      "p": 4.8807421112696135e-262,
+      "ecart_wape_points": -1.081283450126648
+    },
+    "XGBoost | KNN": {
+      "stat": -41.03982896559413,
+      "p": 0.0,
+      "ecart_wape_points": -1.4198458194732666
+    },
+    "XGBoost | Random forest": {
+      "stat": -16.577853680722452,
+      "p": 1.0076381689990015e-61,
+      "ecart_wape_points": -0.4640243351459503
+    }
+  },
+  "lasso_variables_non_nulles": 35,
+  "lasso_nb_variables": 40,
+  "wape_par_rupture": {
+    "Moyenne 7 jours": {
+      "0": 32.560001373291016,
+      "1-4": 25.219999313354492,
+      "5-8": 28.0,
+      "9-12": 32.20000076293945,
+      "13-15": 30.040000915527344,
+      "16": 27.059999465942383
+    },
+    "Ridge": {
+      "0": 29.920000076293945,
+      "1-4": 22.799999237060547,
+      "5-8": 25.09000015258789,
+      "9-12": 28.219999313354492,
+      "13-15": 26.979999542236328,
+      "16": 22.3799991607666
+    },
+    "XGBoost": {
+      "0": 28.110000610351562,
+      "1-4": 21.989999771118164,
+      "5-8": 24.809999465942383,
+      "9-12": 28.09000015258789,
+      "13-15": 27.229999542236328,
+      "16": 24.200000762939453
+    }
+  },
+  "semaine_test_totaux": {
+    "2024-06-26": {
+      "cible_demande": 63143.7,
+      "Moyenne 7 jours|demande": 69797.2,
+      "Ridge|demande": 61718.1,
+      "XGBoost|demande": 60850.9
+    },
+    "2024-06-27": {
+      "cible_demande": 62872.7,
+      "Moyenne 7 jours|demande": 69612.6,
+      "Ridge|demande": 58117.3,
+      "XGBoost|demande": 58859.3
+    },
+    "2024-06-28": {
+      "cible_demande": 61543.9,
+      "Moyenne 7 jours|demande": 69819.6,
+      "Ridge|demande": 62108.8,
+      "XGBoost|demande": 61518.2
+    },
+    "2024-06-29": {
+      "cible_demande": 78062.4,
+      "Moyenne 7 jours|demande": 69279.7,
+      "Ridge|demande": 80176.9,
+      "XGBoost|demande": 80492.1
+    },
+    "2024-06-30": {
+      "cible_demande": 91685.5,
+      "Moyenne 7 jours|demande": 68562.2,
+      "Ridge|demande": 82802.6,
+      "XGBoost|demande": 80104.2
+    },
+    "2024-07-01": {
+      "cible_demande": 62775.9,
+      "Moyenne 7 jours|demande": 69374.3,
+      "Ridge|demande": 65333.9,
+      "XGBoost|demande": 62660.9
+    },
+    "2024-07-02": {
+      "cible_demande": 65664.7,
+      "Moyenne 7 jours|demande": 69706.6,
+      "Ridge|demande": 65046.4,
+      "XGBoost|demande": 64109.9
+    }
+  }
+}
