@@ -44,6 +44,7 @@ python src/00_telecharger_donnees.py
 python src/01_controle_donnees.py
 python src/02_exploration.py
 python src/03_correlations.py
+python src/04_reconstitution_demande.py
 ```
 
 ## Organisation du dépôt
@@ -57,7 +58,8 @@ freshretail-demand/
 │   ├── 00_telecharger_donnees.py  téléchargement depuis Hugging Face
 │   ├── 01_controle_donnees.py     contrôle d'intégrité des données
 │   ├── 02_exploration.py          analyse exploratoire (figures E01 à E10)
-│   └── 03_correlations.py         corrélations et autocorrélation (figures E11 à E16)
+│   ├── 03_correlations.py         corrélations et autocorrélation (figures E11 à E16)
+│   └── 04_reconstitution_demande.py  demande pendant les ruptures et validation (figures R01 à R07)
 ├── results/         résultats chiffrés (JSON)
 ├── figures/         figures (PDF et PNG)
 └── models/          modèles entraînés
