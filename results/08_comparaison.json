@@ -6,7 +6,8 @@
     "Lasso",
     "KNN",
     "Random forest",
-    "XGBoost"
+    "XGBoost",
+    "LSTM"
   ],
   "tableau": {
     "Moyenne 7 jours": {
@@ -119,6 +120,22 @@
       },
       "validation": 0.2743014200493996,
       "retenu": "objectif=l2, profondeur=6"
+    },
+    "LSTM": {
+      "demande": {
+        "wape": 0.2716904549036894,
+        "mae": 0.3770665343557937,
+        "rmse": 0.5826960039671986,
+        "biais": -0.03056118093353922
+      },
+      "ventes": {
+        "wape": 0.3145535576011778,
+        "mae": 0.37527904199892853,
+        "rmse": 0.6329197380376317,
+        "biais": -0.005876085595522798
+      },
+      "validation": 0.2808798781402266,
+      "retenu": "cachee=64, epoques=6"
     }
   },
   "meilleur": "XGBoost",
@@ -153,6 +170,11 @@
       "p": 0.0,
       "ecart_wape_points": 3.928483009338379
     },
+    "Moyenne 7 jours | LSTM": {
+      "stat": 66.92139283719392,
+      "p": 0.0,
+      "ecart_wape_points": 3.206528663635254
+    },
     "Régression linéaire | Moyenne 7 jours": {
       "stat": -65.77687414480903,
       "p": 0.0,
@@ -182,6 +204,11 @@
       "stat": 36.668473355461686,
       "p": 2.3235522982576417e-294,
       "ecart_wape_points": 1.156901240348816
+    },
+    "Régression linéaire | LSTM": {
+      "stat": 11.978502611858366,
+      "p": 4.605672840310242e-33,
+      "ecart_wape_points": 0.4349471628665924
     },
     "Ridge | Moyenne 7 jours": {
       "stat": -66.72969158620366,
@@ -213,6 +240,11 @@
       "p": 1.0140182903326331e-259,
       "ecart_wape_points": 1.0774041414260864
     },
+    "Ridge | LSTM": {
+      "stat": 9.786553134835716,
+      "p": 1.2860541618193786e-22,
+      "ecart_wape_points": 0.35545000433921814
+    },
     "Lasso | Moyenne 7 jours": {
       "stat": -66.70488323082354,
       "p": 0.0,
@@ -242,6 +274,11 @@
       "stat": 34.58097938003356,
       "p": 4.8807421112696135e-262,
       "ecart_wape_points": 1.081283450126648
+    },
+    "Lasso | LSTM": {
+      "stat": 9.946920467755959,
+      "p": 2.601077719186513e-23,
+      "ecart_wape_points": 0.35932931303977966
     },
     "KNN | Moyenne 7 jours": {
       "stat": -56.60685833052463,
@@ -273,6 +310,11 @@
       "p": 0.0,
       "ecart_wape_points": 1.4198458194732666
     },
+    "KNN | LSTM": {
+      "stat": 17.108346998425567,
+      "p": 1.2859746220229024e-65,
+      "ecart_wape_points": 0.6978917121887207
+    },
     "Random forest | Moyenne 7 jours": {
       "stat": -80.53928740953626,
       "p": 0.0,
@@ -303,6 +345,11 @@
       "p": 1.0076381689990015e-61,
       "ecart_wape_points": 0.4640243351459503
     },
+    "Random forest | LSTM": {
+      "stat": -8.137147973903394,
+      "p": 4.0469797672947604e-16,
+      "ecart_wape_points": -0.25792980194091797
+    },
     "XGBoost | Moyenne 7 jours": {
       "stat": -79.0149122123685,
       "p": 0.0,
@@ -332,6 +379,46 @@
       "stat": -16.577853680722452,
       "p": 1.0076381689990015e-61,
       "ecart_wape_points": -0.4640243351459503
+    },
+    "XGBoost | LSTM": {
+      "stat": -22.212799398069123,
+      "p": 2.5833060967032906e-109,
+      "ecart_wape_points": -0.7219541072845459
+    },
+    "LSTM | Moyenne 7 jours": {
+      "stat": -66.92139283719392,
+      "p": 0.0,
+      "ecart_wape_points": -3.206528663635254
+    },
+    "LSTM | Régression linéaire": {
+      "stat": -11.978502611858366,
+      "p": 4.605672840310242e-33,
+      "ecart_wape_points": -0.4349471628665924
+    },
+    "LSTM | Ridge": {
+      "stat": -9.786553134835716,
+      "p": 1.2860541618193786e-22,
+      "ecart_wape_points": -0.35545000433921814
+    },
+    "LSTM | Lasso": {
+      "stat": -9.946920467755959,
+      "p": 2.601077719186513e-23,
+      "ecart_wape_points": -0.35932931303977966
+    },
+    "LSTM | KNN": {
+      "stat": -17.108346998425567,
+      "p": 1.2859746220229024e-65,
+      "ecart_wape_points": -0.6978917121887207
+    },
+    "LSTM | Random forest": {
+      "stat": 8.137147973903394,
+      "p": 4.0469797672947604e-16,
+      "ecart_wape_points": 0.25792980194091797
+    },
+    "LSTM | XGBoost": {
+      "stat": 22.212799398069123,
+      "p": 2.5833060967032906e-109,
+      "ecart_wape_points": 0.7219541072845459
     }
   },
   "lasso_variables_non_nulles": 35,
@@ -360,6 +447,14 @@
       "9-12": 28.09000015258789,
       "13-15": 27.229999542236328,
       "16": 24.200000762939453
+    },
+    "LSTM": {
+      "0": 28.770000457763672,
+      "1-4": 22.889999389648438,
+      "5-8": 25.56999969482422,
+      "9-12": 29.309999465942383,
+      "13-15": 28.09000015258789,
+      "16": 23.260000228881836
     }
   },
   "semaine_test_totaux": {
@@ -367,43 +462,50 @@
       "cible_demande": 63143.7,
       "Moyenne 7 jours|demande": 69797.2,
       "Ridge|demande": 61718.1,
-      "XGBoost|demande": 60850.9
+      "XGBoost|demande": 60850.9,
+      "LSTM|demande": 65564.4
     },
     "2024-06-27": {
       "cible_demande": 62872.7,
       "Moyenne 7 jours|demande": 69612.6,
       "Ridge|demande": 58117.3,
-      "XGBoost|demande": 58859.3
+      "XGBoost|demande": 58859.3,
+      "LSTM|demande": 61908.6
     },
     "2024-06-28": {
       "cible_demande": 61543.9,
       "Moyenne 7 jours|demande": 69819.6,
       "Ridge|demande": 62108.8,
-      "XGBoost|demande": 61518.2
+      "XGBoost|demande": 61518.2,
+      "LSTM|demande": 61912.5
     },
     "2024-06-29": {
       "cible_demande": 78062.4,
       "Moyenne 7 jours|demande": 69279.7,
       "Ridge|demande": 80176.9,
-      "XGBoost|demande": 80492.1
+      "XGBoost|demande": 80492.1,
+      "LSTM|demande": 75599.2
     },
     "2024-06-30": {
       "cible_demande": 91685.5,
       "Moyenne 7 jours|demande": 68562.2,
       "Ridge|demande": 82802.6,
-      "XGBoost|demande": 80104.2
+      "XGBoost|demande": 80104.2,
+      "LSTM|demande": 77732.3
     },
     "2024-07-01": {
       "cible_demande": 62775.9,
       "Moyenne 7 jours|demande": 69374.3,
       "Ridge|demande": 65333.9,
-      "XGBoost|demande": 62660.9
+      "XGBoost|demande": 62660.9,
+      "LSTM|demande": 62797.7
     },
     "2024-07-02": {
       "cible_demande": 65664.7,
       "Moyenne 7 jours|demande": 69706.6,
       "Ridge|demande": 65046.4,
-      "XGBoost|demande": 64109.9
+      "XGBoost|demande": 64109.9,
+      "LSTM|demande": 65388.9
     }
   }
 }

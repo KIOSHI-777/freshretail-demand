@@ -46,6 +46,9 @@ python src/02_exploration.py
 python src/03_correlations.py
 python src/04_reconstitution_demande.py
 python src/05_variables_et_references.py
+python src/06_modeles.py           # linéaires, KNN, random forest, XGBoost (processeur, environ 1 h)
+python src/07_lstm.py              # LSTM, sur GPU de préférence (quelques minutes sur une GTX 1660 Ti)
+python src/08_comparaison.py
 ```
 
 ## Organisation du dépôt
@@ -61,7 +64,11 @@ freshretail-demand/
 │   ├── 02_exploration.py          analyse exploratoire (figures E01 à E10)
 │   ├── 03_correlations.py         corrélations et autocorrélation (figures E11 à E16)
 │   ├── 04_reconstitution_demande.py  demande pendant les ruptures et validation (figures R01 à R07)
-│   └── 05_variables_et_references.py variables sans fuite, découpage temporel, modèles naïfs (V01 à V04)
+│   ├── 05_variables_et_references.py variables sans fuite, découpage temporel, modèles naïfs (V01 à V04)
+│   ├── modeles_communs.py         découpage, mesures d'erreur, journal des résultats
+│   ├── 06_modeles.py              réglage et test des modèles classiques
+│   ├── 07_lstm.py                 réglage et test du LSTM (PyTorch)
+│   └── 08_comparaison.py          comparaison, test de Diebold-Mariano (figures M01 à M07)
 ├── results/         résultats chiffrés (JSON)
 ├── figures/         figures (PDF et PNG)
 └── models/          modèles entraînés

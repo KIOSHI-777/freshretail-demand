@@ -208,3 +208,26 @@ print("meilleur", meilleur)
 for k, v in DM.items():
     if k.startswith(meilleur + " |"):
         print(k, round(v["ecart_wape_points"], 2), f"p={v['p']:.2g}")
+
+# ---------------------------------------------------------------- M07 : courbes d'apprentissage du LSTM
+if R7.get("LSTM", {}).get("reglage"):
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.6, 2.9))
+    styles = {"cachee=64, epoques=6": (SARCELLE, "-"), "cachee=64, epoques=12": (SARCELLE, "--"),
+              "cachee=128, epoques=6": (BLEU, "-"), "cachee=128, epoques=12": (BLEU, "--")}
+    for cfg, r in R7["LSTM"]["reglage"].items():
+        h = r["historique"]
+        ep = [e["epoque"] for e in h["V1"]]
+        app = np.mean([[e["mae_apprentissage"] for e in h[p]] for p in h], 0)
+        val = np.mean([[e["wape_eval"] for e in h[p]] for p in h], 0) * 100
+        c, ls = styles.get(cfg, (GRIS, "-"))
+        lab = cfg.replace("cachee=", "").replace(", epoques=", " cellules, ") + " époques"
+        a1.plot(ep, app, color=c, ls=ls, lw=1.4, marker="o", ms=2.5, label=lab)
+        a2.plot(ep, val, color=c, ls=ls, lw=1.4, marker="o", ms=2.5, label=lab)
+    a1.set(xlabel="époque", ylabel="MAE d'apprentissage", title="Erreur sur les jours appris")
+    a2.set(xlabel="époque", ylabel="WAPE de validation (%)", title="Erreur sur la semaine évaluée")
+    a2.axhline(C["tableau"]["XGBoost"]["validation"] * 100, color=GRIS, lw=0.8, ls=":")
+    a2.text(1, C["tableau"]["XGBoost"]["validation"] * 100 + 0.04, "XGBoost (validation)", ha="left", va="bottom", fontsize=7, color=GRIS)
+    h_, l_ = a1.get_legend_handles_labels()
+    fig.legend(h_, l_, loc="lower center", ncol=4, fontsize=7.2, frameon=False, bbox_to_anchor=(0.5, -0.04))
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    sauver(fig, "M07_lstm_apprentissage")
